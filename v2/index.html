@@ -645,11 +645,12 @@
       const clearTimer = () => { clearInterval(timer); timer=null; state.timer={ deadlineAt:0, pausedRemaining:0, running:false }; save(); paintTimer(); };
       const finishTimer = () => { clearInterval(timer); timer=null; state.timer={ deadlineAt:0, pausedRemaining:0, running:false }; save(); paintTimer(); if (state.settings?.notifications !== false) { try { if ('Notification' in window && Notification.permission === 'granted') new Notification('MARSB-GYM', { body:'Descanso concluído.', tag:'marsb-gym-rest-finished' }); } catch {} } toast('Descanso concluído'); };
       const syncTimer = () => { paintTimer(); if (state.timer?.running && timerRemaining() <= 0) finishTimer(); };
-      const startTimer = (seconds = state.rest || 60) => { clearInterval(timer); state.timer={ deadlineAt:Date.now()+Number(seconds)*1000, pausedRemaining:0, running:true }; save(); paintTimer(); timer=setInterval(syncTimer,250); };
+      const startTimer = (seconds = state.rest || 60) => { clearInterval(timer); state.timer={ deadlineAt:Date.now()+Number(seconds)*1000, pausedRemaining:0, running:true }; save(); paintTimer(); timer=setInterval(syncTimer,1000); };
       const pauseTimer = () => { if (state.timer?.running) { state.timer={deadlineAt:0, pausedRemaining:timerRemaining(), running:false}; clearInterval(timer); timer=null; save(); paintTimer(); toast('Timer pausado'); } else if (timerRemaining()>0) { startTimer(timerRemaining()); toast('Timer retomado'); } };
       const resetTimer = () => { clearTimer(); toast('Descanso pulado'); };
-      const restoreTimer = () => { if (state.timer?.running) { if (timerRemaining()<=0) finishTimer(); else { clearInterval(timer); timer=setInterval(syncTimer,250); } } paintTimer(); };
-      document.addEventListener('visibilitychange', restoreTimer); window.addEventListener('pageshow', restoreTimer); window.addEventListener('pagehide', () => { if (state.timer?.running) save(); }); window.addEventListener('focus', restoreTimer);
+      const restoreTimer = () => { if (state.timer?.running) { if (timerRemaining()<=0) finishTimer(); else { clearInterval(timer); timer=setInterval(syncTimer,1000); } } paintTimer(); };
+      const handleTimerVisibility = () => { if (document.hidden) { clearInterval(timer); timer=null; } else restoreTimer(); };
+      document.addEventListener('visibilitychange', handleTimerVisibility); window.addEventListener('pageshow', restoreTimer); window.addEventListener('pagehide', () => { clearInterval(timer); timer=null; if (state.timer?.running) save(); }); window.addEventListener('focus', restoreTimer);
       const copyPrevious = () => { state.sets.forEach(set => { if (!set.reps) set.reps = set.previous.split(' ')[0] || ''; }); renderSets(); save(); toast('Valores anteriores aplicados; confirme cada série'); };
       const finishExercise = () => { openModal('rpeModal'); selectedRpe = null; $$('.rpe-grid button').forEach(b => b.classList.remove('selected')); };
       const goNext = () => { completeGuidedExercise(); };

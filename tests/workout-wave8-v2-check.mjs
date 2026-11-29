@@ -5,7 +5,7 @@ const required = [
   'finishGuidedWorkout', 'nextPendingGuidedIndex', 'skippedExercises', 'completedExercises',
   'rpeEnergy', 'rpeDiscomfort', 'rpeNote', 'timerRemaining', 'deadlineAt',
   'Math.ceil((t.deadlineAt - Date.now()) / 1000)', 'restoreTimer',
-  "document.addEventListener('visibilitychange', restoreTimer)",
+  "document.addEventListener('visibilitychange', handleTimerVisibility)",
   "window.addEventListener('pagehide'", "window.addEventListener('pageshow', restoreTimer)",
   "tag:'marsb-gym-rest-finished'", 'notifications'
 ];

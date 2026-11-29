@@ -39,3 +39,7 @@ A Fase B adiciona foco visível, navegação por Escape e foco preso em diálogo
 ## Correção pós-Fase B — perfil e treino guiado (2026-11-24)
 
 As Configurações agora permitem editar e persistir o nome do usuário em `profile.name`, sem alterar treinos, sessões, dieta ou histórico. O estado do treino guiado também normaliza índices e listas salvas, oferece avanço explícito sem concluir o exercício atual, permite concluir o exercício atual e retoma exercícios pulados antes de abrir a avaliação final. A chave legada `marsbGym_v2` continua somente leitura e o novo teste `profile-workout-fix-check.mjs` cobre nome, avanço, conclusão, salto, retorno e encerramento.
+
+## Fase C — desempenho e manutenção (2026-11-29)
+
+O timer visual usa atualização de 1 Hz em vez de polling de 250 ms e encerra o intervalo enquanto a tela está oculta. Ao retornar, o prazo absoluto é recalculado por `deadlineAt`, preservando a precisão e reduzindo trabalho de CPU/bateria. O teste `phase-c-performance-check.mjs` cobre a otimização e a preservação das chaves locais. A confirmação de notificações em tela bloqueada, VoiceOver, TalkBack e rotação continua dependendo do teste prático do usuário em dispositivos reais.
