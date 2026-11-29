@@ -1,4 +1,4 @@
-const CACHE_NAME = 'marsb-gym-v2-new-session-reset-20261124';
+const CACHE_NAME = 'marsb-gym-v2-phase-c-20261129';
 const APP_SHELL = [
   './',
   './index.html',

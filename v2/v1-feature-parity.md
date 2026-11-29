@@ -72,3 +72,7 @@ A Fase B adicionou foco visível, navegação por Escape e foco preso em diálog
 ## Correção pós-Fase B — perfil e treino guiado (2026-11-24)
 
 Foi corrigida a edição do nome em Configurações e reforçada a recuperação do estado guiado salvo. O treino agora aceita avanço explícito sem concluir, conclusão do exercício atual, retomada dos exercícios pulados e abertura da avaliação final somente após todos os exercícios serem concluídos. O teste específico `profile-workout-fix-check.mjs` foi adicionado e a suíte completa da V2 terminou com 61 testes aprovados e 0 falhas.
+
+## Fase C — desempenho e manutenção (2026-11-29)
+
+A Fase C reduziu o ticker visual do timer de 250 ms para 1 segundo, encerra o intervalo enquanto o PWA está oculto e recupera o prazo absoluto ao retornar. A mudança não altera `marsbGym_v2`, `marsbGym_v2_preview`, treinos, sessões, dieta ou histórico. O teste `phase-c-performance-check.mjs` cobre a frequência do ticker, a pausa por visibilidade, a recuperação e a proteção do armazenamento. Backup/tag pré-alteração: `backup-before-phase-c-20261129T1204Z`; o commit será registrado após a validação final.

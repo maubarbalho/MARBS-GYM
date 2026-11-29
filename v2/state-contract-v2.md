@@ -130,7 +130,7 @@ As preferências da interface são persistidas em `settings` (`appearance`, `uni
 
 A sessão guiada mantém `guided.active`, índice atual, exercícios concluídos e exercícios pulados dentro do estado v2. Pular não apaga o exercício; `returnSkippedExercise` permite retomá-lo posteriormente. A sessão só é encerrada após a avaliação final de esforço, energia, desconforto e observações, e então é adicionada a `sessions` sem recarregar uma sessão concluída como nova.
 
-O timer usa `timer.deadlineAt` como prazo absoluto, `pausedRemaining` para pausa explícita e `running` para distinguir execução de pausa. O estado é persistido antes de sair, restaurado em `pageshow`, `visibilitychange` e `focus`, e recalculado pelo relógio do sistema ao retornar. Notificações locais dependem de permissão do navegador/service worker; no iOS/PWA há limitações de entrega em tela bloqueada e suspensão que exigem validação manual no dispositivo real.
+O timer usa `timer.deadlineAt` como prazo absoluto, `pausedRemaining` para pausa explícita e `running` para distinguir execução de pausa. O estado é persistido antes de sair, restaurado em `pageshow`, `visibilitychange` e `focus`, e recalculado pelo relógio do sistema ao retornar. O ticker visual usa no máximo uma atualização por segundo e é encerrado enquanto a página está oculta, evitando polling desnecessário sem alterar a precisão do prazo. Notificações locais dependem de permissão do navegador/service worker; no iOS/PWA há limitações de entrega em tela bloqueada e suspensão que exigem validação manual no dispositivo real.
 
 ## Ensaio de migração e auditoria v2
 
@@ -141,3 +141,7 @@ A suíte completa do bloco 7–9 foi executada com 56 testes aprovados e nenhuma
 ## Fechamento da Onda 10
 
 A validação final automatizada confirmou 58 testes aprovados, isolamento da `main`, preservação das chaves da v1 e comparação mobile das áreas centrais. O protótipo permanece sem lançamento: a entrega em iPhone real, o teste Android e a aprovação explícita para publicação ainda são portões externos ao ambiente automatizado.
+
+## Fase C — desempenho e manutenção (2026-11-29)
+
+A Fase C reduziu o ticker do timer para 1 Hz, interrompeu o intervalo quando o PWA fica oculto e manteve a recuperação pelo prazo absoluto ao retornar. O teste `phase-c-performance-check.mjs` cobre a frequência, a pausa por visibilidade, a recuperação e a proteção das chaves `marsbGym_v2` e `marsbGym_v2_preview`.
