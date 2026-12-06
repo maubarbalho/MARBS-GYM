@@ -1,4 +1,4 @@
-const CACHE_NAME = 'marsb-gym-v2-phase-c-20261129';
+const CACHE_NAME = 'marsb-gym-v2-phase-d-20261206';
 const APP_SHELL = [
   './',
   './index.html',
