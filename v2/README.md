@@ -43,3 +43,6 @@ As Configurações agora permitem editar e persistir o nome do usuário em `prof
 ## Fase C — desempenho e manutenção (2026-11-29)
 
 O timer visual usa atualização de 1 Hz em vez de polling de 250 ms e encerra o intervalo enquanto a tela está oculta. Ao retornar, o prazo absoluto é recalculado por `deadlineAt`, preservando a precisão e reduzindo trabalho de CPU/bateria. O teste `phase-c-performance-check.mjs` cobre a otimização e a preservação das chaves locais. A confirmação de notificações em tela bloqueada, VoiceOver, TalkBack e rotação continua dependendo do teste prático do usuário em dispositivos reais.
+## Fase D — evolução funcional controlada (2026-12-06)
+
+O perfil completo da V1 foi portado para Configurações: nome, sexo, peso, altura, idade, atividade e reutilização nas calculadoras. A V2 valida os campos, aceita peso com vírgula decimal e usa o perfil salvo nas calculadoras de macros, porções e planejador somente quando autorizado. A migração permanece explícita, com origem `marsbGym_v2` somente leitura e destino `marsbGym_v2_preview`; treinos, sessões, dieta e histórico são preservados. A Fase D foi validada com 63 testes automatizados aprovados. A verificação física em iPhone/Android ainda depende do teste do usuário.

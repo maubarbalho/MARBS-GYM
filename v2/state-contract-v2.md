@@ -145,3 +145,6 @@ A validação final automatizada confirmou 58 testes aprovados, isolamento da `m
 ## Fase C — desempenho e manutenção (2026-11-29)
 
 A Fase C reduziu o ticker do timer para 1 Hz, interrompeu o intervalo quando o PWA fica oculto e manteve a recuperação pelo prazo absoluto ao retornar. O teste `phase-c-performance-check.mjs` cobre a frequência, a pausa por visibilidade, a recuperação e a proteção das chaves `marsbGym_v2` e `marsbGym_v2_preview`.
+## Fase D — perfil completo e calculadoras (2026-12-06)
+
+`profile` mantém `name`, `sex`, `weightKg`, `heightCm`, `age`, `activity` e `preferences.allowReuse`, além de restrições e alergias. A normalização aceita peso decimal localizado, valida limites seguros e converte sexo/atividade para valores controlados. A importação explícita da V1 lê `profile.metrics` e `dietPrefs` sem escrever em `marsbGym_v2`. Com `allowReuse`, as calculadoras reutilizam os dados do perfil como valores iniciais; sem essa preferência, preservam os valores digitados. Treinos, sessões, dieta, histórico e estado legado não são substituídos.
